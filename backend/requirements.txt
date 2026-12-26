@@ -1,0 +1,14 @@
+django>=5.2
+djangorestframework
+sqlalchemy>=2
+pandas[pyarrow]
+openpyxl
+requests
+statsforecast
+chronos-forecasting==3.0.0rc1
+torch
+xgboost
+shap
+holidays
+pytest
+ruff

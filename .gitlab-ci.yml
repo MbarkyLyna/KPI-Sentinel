@@ -1,0 +1,14 @@
+stages: [test, build]
+backend:
+  stage: test
+  image: python:3.12
+  cache: {paths: [backend/data/online_retail_II.xlsx]}
+  script:
+    - cd backend
+    - pip install pandas openpyxl requests sqlalchemy xgboost shap pytest ruff
+    - ruff check . --line-length 120
+    - pytest -q
+frontend:
+  stage: build
+  image: node:22
+  script: [cd frontend, npm install, npm run build]
